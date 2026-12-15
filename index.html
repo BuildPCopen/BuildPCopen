@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cửa hàng iPhone cũ – Máy đẹp, pin tốt, giá thật</title>
+<meta name="description" content="Bán iPhone cũ chính chủ, chọn dung lượng, thành viên có mã ưu đãi. Gợi ý linh kiện máy tính giá tốt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081022;--pnl:#0f1a35;--card:#14213f;--line:rgba(130,165,255,.16);--tx:#e8eefc;--mute:#8d9dc3;--teal:#3de0d0;--blue:#3b6bff;--blue2:#5aa2ff;--g1:#ff7a9c;--g2:#8a5cff;--g3:#0b1636;--g4:#1b2a6b;--track:#223058;--on:#06101f;--r:22px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr) 300px;gap:14px;padding:12px;min-height:100vh}
+.side,.panel{background:var(--pnl);border:1px solid var(--line);border-radius:20px;position:sticky;top:12px;height:calc(100vh - 24px);overflow:auto}
+.side{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;font-weight:800;color:var(--on);margin-bottom:8px}
+.side a{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;background:var(--ic);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px rgba(0,0,0,.25);transition:transform .2s}
+.side a:hover,.side a.on{transform:scale(1.12)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.main{min-width:0;display:grid;gap:22px;align-content:start}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;background:var(--pnl);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:46px}
+.field input{flex:1;background:none;border:0;outline:0;min-width:0}
+.sel{height:46px;background:var(--pnl);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.sel option{background:var(--pnl)}
+.tb{height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--pnl);cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem}
+.tb.pri,.btn.pri{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent;color:#fff}
+.hero{border-radius:22px;padding:56px 40px;min-height:310px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,var(--g1) 0,transparent 38%),radial-gradient(circle at 70% 90%,var(--g2) 0,transparent 45%),linear-gradient(120deg,var(--g3) 30%,var(--g4))}
+.hero>*{position:relative;z-index:1;max-width:560px}
+.hero h1{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.12;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.hero p{color:#cfd8f5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;border:0;font-weight:700;cursor:pointer;background:var(--teal);color:var(--on);width:fit-content}
+.btn.sm{padding:9px 14px;font-size:.85rem}
+.btn.line{background:none;border:1px solid var(--line);color:var(--tx)}
+.btn.zalo{background:#0068ff;color:#fff}
+.cats{display:flex;gap:12px;flex-wrap:wrap}
+.cat{display:grid;justify-items:center;gap:6px;background:none;border:0;cursor:pointer;color:var(--mute);font-size:.8rem}
+.cat b{width:54px;height:54px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:.9rem;font-weight:700;text-align:center;line-height:1.05;padding:0 3px;color:var(--tx)}
+.cat[aria-pressed=true]{color:var(--teal)}
+.cat[aria-pressed=true] b{background:var(--teal);color:var(--on);border-color:transparent}
+h2{font-size:1.25rem;font-weight:800}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.head span{color:var(--mute);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.shot{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover}
+.ph{width:72px;height:128px;border-radius:15px;border:4px solid #0a1230;background:linear-gradient(160deg,var(--teal),var(--blue));position:relative;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 12px 24px rgba(0,0,0,.35)}
+.ph::before{content:"";position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:6px;background:rgba(8,16,34,.75)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.opt{padding:5px 11px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.state{position:absolute;top:10px;left:10px;font-size:.72rem;font-weight:700;background:var(--teal);color:var(--on);padding:2px 10px;border-radius:99px}
+.state.sold{background:var(--track);color:var(--mute)}.state.hold{background:#ffc34d;color:#06101f}
+.body{padding:14px;display:grid;gap:8px;flex:1;align-content:start}
+.body h3{font-size:1rem;line-height:1.3}
+.spec{font-size:.8rem;color:var(--mute)}
+.batt{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600}
+.meter{flex:1;height:7px;border-radius:9px;background:var(--track);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--teal)}
+.price{font-size:1.25rem;font-weight:800}
+.price s{font-size:.8rem;font-weight:400;color:var(--mute);margin-left:6px}
+.card .btn{margin-top:auto;width:100%}
+.empty{grid-column:1/-1;padding:36px;text-align:center;color:var(--mute);background:var(--card);border-radius:var(--r)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.trust b{display:block}.trust span{font-size:.85rem;color:var(--mute)}
+.part{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:4px}
+.part:hover{border-color:var(--teal)}
+.part span{font-size:.82rem;color:var(--mute)}
+.part em{font-style:normal;color:var(--teal);font-weight:700;font-size:.82rem;margin-top:4px}
+.note{font-size:.8rem;color:var(--mute);margin-top:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--mute);font-size:.92rem;margin-top:6px}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.clist a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:800;font-size:.68rem}
+.ic svg{width:19px;height:19px;fill:#fff}
+.addr{margin-top:12px;color:var(--mute);font-size:.9rem}
+.panel{padding:18px;display:flex;flex-direction:column;gap:16px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pbox h4{font-size:.8rem;color:var(--teal);margin-bottom:10px}
+.me{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center;font-weight:800;font-size:1.1rem;object-fit:cover;color:#fff;flex:none}
+.me small{display:block;color:var(--mute);font-size:.78rem}
+.vc{border:1px dashed var(--teal);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:grid;gap:4px}
+.vc code{font-weight:800;letter-spacing:.04em;color:var(--teal)}
+.vc span{font-size:.8rem;color:var(--mute)}
+.vc button{justify-self:start;background:none;border:0;color:var(--tx);font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0}
+.mini{display:grid;gap:8px;font-size:.85rem}
+.mini div{display:flex;justify-content:space-between;gap:8px}.mini span{color:var(--mute)}
+.thm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.thm button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:.82rem;text-align:left}
+.thm button[aria-pressed=true]{border-color:var(--teal)}
+.dots{display:flex;flex:none}.dots i{width:16px;height:16px;border-radius:50%;margin-right:-5px;border:2px solid var(--card)}
+dialog input[type=color]{padding:2px;height:42px;cursor:pointer}
+#listView,#detailView{display:grid;gap:22px;align-content:start;min-width:0}
+#listView[hidden],#detailView[hidden]{display:none}
+.cover{position:absolute;inset:0}.state{z-index:1}.tl:hover{color:var(--teal)}
+.crumb{font-size:.88rem;color:var(--mute)}.crumb a:hover{color:var(--teal)}.crumb b{color:var(--tx)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.dbox{background:var(--pnl);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:14px}
+.dstage{aspect-ratio:1/1;border-radius:14px;background:linear-gradient(160deg,var(--g4),var(--g3));display:grid;place-items:center;position:relative;overflow:hidden}
+.dstage img,.dstage video{width:100%;height:100%;object-fit:contain}
+.ph.big{width:150px;height:268px;border-radius:26px}.ph.big::before{top:12px;left:12px;width:34px;height:34px;border-radius:11px}
+.dbadge{position:absolute;top:12px;left:12px;background:#d8344f;color:#fff;font-weight:800;padding:3px 10px;border-radius:8px;z-index:1}
+.dmeta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--mute)}
+.tagc{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);font-weight:700;padding:3px 12px;border-radius:99px}
+.stt{color:#2fd27e;font-weight:700}.stt.off{color:var(--mute)}
+.dtitle{font-size:1.5rem;line-height:1.25}
+.dbadges{display:flex;gap:8px;flex-wrap:wrap}.dbadges span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.8rem;font-weight:600}
+.pricebox{background:color-mix(in srgb,var(--blue) 12%,transparent);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pbig{font-size:2.2rem;font-weight:800;color:#ff5d73;line-height:1.1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pbig s{font-size:1.1rem;color:var(--mute);font-weight:500}.pc{font-style:normal;background:#d8344f;color:#fff;font-size:.85rem;padding:2px 10px;border-radius:8px}
+.pricebox p{margin-top:6px;font-size:.88rem;color:var(--mute)}
+.vbox{background:color-mix(in srgb,#ff4d6a 10%,transparent);border:1px solid color-mix(in srgb,#ff4d6a 35%,transparent);border-radius:14px;padding:14px;font-size:.9rem;display:grid;gap:8px}
+.sth{font-size:.8rem;color:var(--teal);letter-spacing:.06em}
+.spt{width:100%;border-collapse:collapse;font-size:.9rem}
+.spt td{padding:9px 12px;border-bottom:1px solid var(--line)}.spt td:first-child{color:var(--mute);width:42%}.spt td:last-child{font-weight:600}
+.dact{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dact .btn{width:100%;padding:14px}
+.dact .buy{background:linear-gradient(135deg,#d8344f,#ff5d73);color:#fff}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dact{grid-template-columns:1fr}}
+.pclose{display:none}
+.hint{color:var(--mute);font-size:.85rem;margin-bottom:10px}
+dialog{margin:auto;background:var(--pnl);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(400px,92vw)}
+dialog::backdrop{background:rgba(2,6,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog h3{margin-bottom:4px}
+.tabs{display:flex;gap:6px;margin:14px 0}
+.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:transparent}
+dialog label{display:grid;gap:4px;font-size:.82rem;color:var(--mute);margin-bottom:10px}
+dialog input,dialog select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:.95rem;width:100%}
+.err{color:#ff8a9d;font-size:.84rem;min-height:1.2em;margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.float{position:fixed;right:326px;bottom:20px;z-index:30;display:grid;gap:10px}
+.float a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.78rem;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,130px);background:var(--teal);color:var(--on);font-weight:600;padding:12px 20px;border-radius:12px;font-size:.9rem;z-index:99;transition:transform .25s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+footer{color:var(--mute);font-size:.8rem;padding-bottom:20px}
+@media(max-width:1100px){
+ .app{grid-template-columns:64px minmax(0,1fr)}
+ .panel{position:fixed;inset:12px 12px 12px auto;width:min(320px,92vw);height:auto;z-index:60;transform:translateX(120%);transition:transform .25s}
+ .panel.open{transform:none}
+ .pclose{display:block;align-self:flex-end;background:none;border:0;color:var(--mute);cursor:pointer;font-size:1.4rem}
+ .float{right:16px}
+}
+@media(max-width:700px){
+ .app{grid-template-columns:1fr;padding:10px 10px 84px}
+ .side{position:fixed;inset:auto 10px 10px 10px;top:auto;height:62px;flex-direction:row;justify-content:space-around;padding:0 8px;z-index:50}
+ .mark{display:none}
+ .hero{padding:32px 22px}
+ .float{bottom:86px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ===== Liquid glass + giao diện iPhone ===== */
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,color-mix(in srgb,var(--g2) 55%,transparent),transparent),radial-gradient(35% 30% at 80% 20%,color-mix(in srgb,var(--g1) 45%,transparent),transparent),radial-gradient(40% 40% at 60% 85%,color-mix(in srgb,var(--teal) 35%,transparent),transparent);filter:blur(30px);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.08)}}
+.app{position:relative;z-index:1}
+.side,.panel,.field,.sel,.tb,.card,.dbox,.pbox,.part,details,.trust div,.clist a,.cat b,.opt,.thm button,.seg,.wcard{background:color-mix(in srgb,var(--pnl) var(--gl,50%),transparent);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.05),0 8px 28px rgba(0,0,0,.16)}
+dialog{background:color-mix(in srgb,var(--pnl) var(--gl,72%),transparent);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 80px rgba(0,0,0,.5)}
+.hero{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 50px rgba(0,0,0,.25)}
+.card,.part,.wcard{transition:transform .25s}.card:hover,.part:hover,.wcard:hover{transform:translateY(-3px)}
+.side a:nth-of-type(1){--ic:linear-gradient(160deg,#4aa3ff,#2e6bff)}.side a:nth-of-type(2){--ic:linear-gradient(160deg,#34d399,#059669)}.side a:nth-of-type(3){--ic:linear-gradient(160deg,#fb923c,#ea580c)}.side a:nth-of-type(4){--ic:linear-gradient(160deg,#a78bfa,#7c3aed)}.side a:nth-of-type(5){--ic:linear-gradient(160deg,#f472b6,#db2777)}
+.toast{bottom:auto;top:14px;background:#000;color:#fff;border-radius:99px;padding:12px 24px;opacity:0;transform:translate(-50%,-90px) scale(.5);transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast.on{transform:translate(-50%,0) scale(1);opacity:1}
+.hero .iph{position:absolute;right:56px;top:50%;margin-top:-186px;max-width:none;width:176px;height:372px;border-radius:40px;border:7px solid #0b0b12;background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--teal));box-shadow:0 0 0 2px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;padding:46px 12px 10px;color:#fff;overflow:hidden;transform:rotate(6deg)}
+.iph .isl{position:absolute;top:9px;left:50%;width:58px;height:17px;border-radius:99px;background:#000;transform:translateX(-50%)}
+.iph small{font-size:.7rem;opacity:.9}.iph b{font-size:2.6rem;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.iph .ntf{margin-top:auto;width:100%;padding:9px 11px;border-radius:18px;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);font-size:.68rem;display:grid;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.iph .nm{font-weight:800}.iph .hbar{width:70px;height:4px;border-radius:9px;background:rgba(255,255,255,.85);margin-top:10px}
+.seg{display:inline-flex;justify-self:start;padding:4px;border-radius:99px;gap:2px}
+.seg button{border:0;background:none;padding:8px 18px;border-radius:99px;font-weight:700;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.2);color:var(--tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.2)}
+body[data-pref=pc] .hero{order:-2}body[data-pref=pc] #build,body[data-pref=pc] #linhkien{order:-1}
+#welcome{width:min(560px,94vw);text-align:center}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.wcard{display:grid;justify-items:center;gap:8px;padding:22px 12px;border-radius:24px;border:1px solid var(--line);cursor:pointer;color:var(--tx)}
+.wcard small{color:var(--mute);font-size:.78rem}
+.wic{width:64px;height:64px;border-radius:18px;background:var(--ic);display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}.wic svg{width:32px;height:32px}
+.av.sm{width:26px;height:26px;font-size:.8rem}.av.big{width:76px;height:76px;font-size:1.8rem}
+.avrow{display:flex;align-items:center;gap:14px;margin:12px 0 16px}
+@media(max-width:900px){.hero .iph{display:none}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+/* ===== công tắc iPhone, 2 mục mới, đĩa nhạc ===== */
+.ios{position:relative;display:inline-block;width:51px;height:31px;flex:none}
+.ios input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;z-index:1}
+.ios i{position:absolute;inset:0;border-radius:99px;background:rgba(120,120,128,.4);transition:background .25s}
+.ios i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s}
+.ios input:checked+i{background:#34c759}.ios input:checked+i::after{transform:translateX(20px)}
+.ios input:focus-visible+i{outline:3px solid var(--teal);outline-offset:2px}
+.ios.sm{width:42px;height:26px}.ios.sm i::after{width:22px;height:22px}.ios.sm input:checked+i::after{transform:translateX(16px)}
+.swl{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--mute)}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.92rem}
+html.noglass{--gl:100%}
+html.noglass *,html.noglass *::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.still body::before{animation:none}
+.why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px}
+.team{border-radius:22px;min-height:360px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--teal)) center/cover;display:flex;align-items:flex-end;padding:20px;color:#fff}
+.team::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.6))}
+.team div{position:relative;z-index:1}.team b{display:block;font-size:1.1rem;text-transform:uppercase}
+.feat{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:18px}
+.bdg{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c8a24a,#f3dc8e,#a8832f,#f3dc8e,#c8a24a);box-shadow:inset 0 0 0 7px rgba(8,16,34,.7);color:#fff}.bdg svg{width:38px;height:38px}
+.feat small{letter-spacing:.14em;font-weight:700;color:var(--mute);font-size:.72rem}.feat h3{font-size:1.2rem;margin:2px 0 4px}.feat p{color:var(--mute);font-size:.9rem}
+.hline{display:flex;align-items:center;gap:12px;font-size:.8rem;letter-spacing:.08em}.hline::after{content:"";flex:1;height:1px;background:var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;font-size:.86rem;font-weight:600;line-height:1.35}.tile:hover{border-color:var(--teal)}
+.ti{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--tx) 10%,transparent);display:grid;place-items:center;flex:none}
+.bud{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.budl{padding:26px;background:linear-gradient(160deg,var(--g4),var(--g3));color:#fff;display:grid;gap:14px;align-content:start}
+.budl small{letter-spacing:.14em;font-weight:700;color:#ffd27a;font-size:.78rem}
+.bnum b{font-size:4.5rem;line-height:1;font-weight:800}.bnum span{font-size:1.4rem;font-weight:700;margin-left:8px}
+.budl input[type=range]{width:100%;accent-color:var(--teal)}
+.bchips{display:flex;gap:8px;flex-wrap:wrap}.bchips button{padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer}
+.bchips button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:transparent}
+.budr{padding:24px;display:grid;gap:14px;align-content:start;background:color-mix(in srgb,var(--pnl) var(--gl,50%),transparent)}
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.bcard{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;align-items:center}.bcard:hover{border-color:var(--teal)}
+.bimg{width:84px;height:84px;border-radius:12px;background:linear-gradient(160deg,var(--g4),var(--g3));display:grid;place-items:center;overflow:hidden;color:#fff}.bimg img{width:100%;height:100%;object-fit:cover}.bimg svg{width:36px;height:36px}
+.bcard b{font-size:.92rem;line-height:1.3}.bcard span{font-size:.78rem;color:var(--mute)}
+.bprice{font-weight:800;color:#ff5d73;font-size:1.05rem}.bprice s{font-size:.75rem;color:var(--mute);font-weight:400;margin-left:6px}
+.music{position:fixed;left:92px;bottom:18px;z-index:30;display:grid;gap:8px;justify-items:start}
+.mplayer{display:none;width:min(300px,86vw);height:200px;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#000}
+.music.on .mplayer{display:block}.mplayer iframe{width:100%;height:100%;border:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;background:color-mix(in srgb,var(--pnl) var(--gl,50%),transparent);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 28px rgba(0,0,0,.3)}
+.disc{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;padding:0;flex:none;background:radial-gradient(circle,#fff 0 2px,var(--g1) 2px 10px,transparent 10px),conic-gradient(transparent 0,rgba(255,255,255,.25) 12%,transparent 25%,transparent 50%,rgba(255,255,255,.25) 62%,transparent 75%),repeating-radial-gradient(circle,#0e0e12 0 2px,#1b1b22 2px 4px);animation:spin 3.5s linear infinite;animation-play-state:paused;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.disc.spin{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
+.mtxt{display:grid;line-height:1.2;font-size:.82rem}.mtxt small{color:var(--mute);font-size:.72rem}
+@media(max-width:900px){.why,.bud{grid-template-columns:1fr}.team{min-height:220px}.feat{grid-template-columns:72px 1fr}.feat .btn{display:none}.bdg{width:72px;height:72px}}
+@media(max-width:700px){.music{left:12px;bottom:86px}}
+@media(prefers-reduced-motion:reduce){.disc{animation:none!important}}
+.bcard{cursor:pointer}.bgo{font-style:normal;color:var(--teal);font-weight:700;font-size:.78rem;display:block;margin-top:4px}
+.prow{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ptype{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--teal)}
+.pname b{display:block;font-size:.92rem}.pname span{color:var(--mute);font-size:.82rem}
+/* ===== hiện dần khi lướt xuống / lướt lên ===== */
+.rv{transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv:not(.in){opacity:0;transform:translateY(32px) scale(.97)}
+html[data-dir=up] .rv:not(.in){transform:translateY(-32px) scale(.97)}
+.rv.in{transition-delay:var(--d,0s)}
+.rv.in:hover{transition-duration:.25s;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.rv:not(.in){opacity:1;transform:none}}
+.tiers{display:flex;gap:8px;flex-wrap:wrap}
+.tiers button{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--pnl) var(--gl,50%),transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--tx);font-weight:700;cursor:pointer}
+.tiers button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:transparent}
+.thead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.thead small{letter-spacing:.14em;font-weight:700;color:var(--mute);font-size:.72rem}.thead h3{font-size:1.4rem}
+.ttotal{text-align:right}.ttotal span{display:block;font-size:.78rem;color:var(--mute)}.ttotal b{font-size:1.6rem;color:#ff5d73}
+</style>
+</head>
+<body>
+<div class="app" id="top">
+  <aside class="side" aria-label="Điều hướng">
+    <div class="mark" id="mark">S</div>
+    <a href="#top" class="on" title="Trang chủ"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg></a>
+    <a href="#may" title="Điện thoại"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></a>
+    <a href="#linhkien" title="Linh kiện PC"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></a>
+    <a href="#hoidap" title="Hỏi đáp"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17h.01"/></svg></a>
+    <a href="#lienhe" title="Liên hệ"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <label class="field"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Tìm máy: iPhone 7, iPhone X..." aria-label="Tìm máy"></label>
+      <select class="sel" id="sort" aria-label="Sắp xếp"><option value="new">Mới đăng</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select>
+      <button class="tb" id="giftBtn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8S10 3 7.500 4.500 8 8 12 8zm0 0s2-5 4.500-3.500S16 8 12 8z"/></svg>Mã ưu đãi <span id="vCount"></span></button>
+      <button class="tb" id="themeBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.100 0 1.700-.8 1.700-1.700 0-.5-.2-.9-.5-1.200-.3-.3-.5-.7-.5-1.200 0-.9.800-1.700 1.700-1.700H17a4 4 0 0 0 4-4c0-4.400-4-8.200-9-8.200z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>Giao diện</button>
+      <button class="tb pri" id="acctBtn">Đăng nhập</button>
+    </div>
+
+    <div class="seg" role="group" aria-label="Chọn mục"><button data-pref="phone">Mua điện thoại</button><button data-pref="pc">Build PC</button></div>
+    <div id="listView">
+    <section class="hero">
+      <h1>iPhone cũ đẹp, pin tốt, giá thật</h1>
+      <p>Mỗi máy đều do chính mình kiểm tra và ghi rõ pin, ngoại hình. Đăng ký thành viên để được giảm 100.000đ cho chiếc iPhone đầu tiên.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#may">Xem máy đang bán</a><button class="btn line" id="heroReg">Nhận mã ưu đãi</button></div>
+      <div class="iph" aria-hidden="true"><i class="isl"></i><small id="dte"></small><b id="clk"></b><div class="ntf"><span class="nm" id="iphShop"></span><span>Giảm 100K cho chiếc iPhone đầu tiên</span></div><i class="hbar"></i></div>
+    </section>
+
+    <div class="cats" id="chips" role="group" aria-label="Lọc theo hãng"></div>
+
+    <section id="may">
+      <div class="head"><h2>iPhone đang bán</h2><span>Chọn dung lượng, bấm mua, thông tin máy sẽ được sao chép sẵn để gửi qua Zalo.</span><label class="swl">Chỉ máy còn hàng <span class="ios sm"><input type="checkbox" id="onlyStock"><i></i></span></label></div>
+      <div class="grid" id="phones"></div>
+    </section>
+
+    <section id="vaosao">
+      <div class="head"><h2 id="whyH"></h2></div>
+      <div class="why">
+        <div class="team" id="team"><div><b id="teamName"></b><span>Tư vấn tận tâm, hỗ trợ tới cùng</span></div></div>
+        <div class="dbox">
+          <div class="feat"><div class="bdg"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><small>KIỂM TRA MÁY</small><h3>Kiểm tra kỹ từng chiếc</h3><p>Test loa, mic, camera, Face ID/Touch ID, sạc, sóng và pin. Tình trạng ghi rõ từng máy, không giấu lỗi.</p></div><a class="btn line sm" href="#hoidap">Chi tiết →</a></div>
+          <div class="feat"><div class="bdg"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.500" cy="18" r="1.500"/><circle cx="17.500" cy="18" r="1.500"/></svg></div><div><small>THANH TOÁN</small><h3>Nhận máy mới trả tiền</h3><p>Ship COD toàn quốc, khách được kiểm tra máy khi nhận hàng rồi mới thanh toán.</p></div><a class="btn line sm" href="#hoidap">Chi tiết →</a></div>
+          <h3 class="hline">THÔNG TIN HỮU ÍCH</h3>
+          <div class="tiles">
+            <a class="tile" id="tZalo" target="_blank" rel="noopener"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span>Zalo tư vấn<br><b id="tPhone"></b></span></a>
+            <a class="tile" href="#hoidap"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.500" cy="18" r="1.500"/><circle cx="17.500" cy="18" r="1.500"/></svg></span><span>Vận chuyển &amp;<br>Thanh toán</span></a>
+            <a class="tile" href="#lienhe"><span class="ti"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><circle cx="17" cy="9" r="2.500"/><path d="M17 14c2.500 0 4 2 4 5"/></svg></span><span>Facebook &amp;<br>TikTok</span></a>
+            <a class="tile" id="tZalo2" target="_blank" rel="noopener"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 5.700M20 4v7h-7"/></svg></span><span>Thu cũ<br>đổi mới</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="build">
+      <div class="head"><h2>Build PC theo mức giá</h2><span>Chọn mức tiền từ 2 đến 30 triệu, xem đủ linh kiện cần mua.</span></div>
+      <div class="tiers" id="tiers" role="group" aria-label="Mức giá"></div>
+      <div class="tpanel dbox" id="tpanel"></div>
+      <p class="note">Link "Mua" có thể là liên kết tiếp thị liên kết, giá bạn trả không đổi.</p>
+    </section>
+
+    <section id="linhkien">
+      <div class="head"><h2>Linh kiện máy tính mình hay dùng</h2><span>Bấm vào để xem giá trên sàn.</span></div>
+      <div class="grid" id="parts"></div>
+      <p class="note">Minh bạch: các liên kết ở mục này là liên kết tiếp thị liên kết. Nếu bạn mua qua đó, mình nhận một khoản hoa hồng nhỏ, giá bạn trả không đổi.</p>
+    </section>
+
+    <section id="hoidap">
+      <div class="head"><h2>Hỏi đáp nhanh</h2></div>
+      <details><summary>Máy có bị khóa iCloud, khóa mạng không?</summary><p>Không. Máy bán ra đều đăng nhập được, quốc tế hoặc đã unlock, ghi rõ trong từng sản phẩm.</p></details>
+      <details><summary>Ship thế nào, mất bao lâu?</summary><p>Ship COD, nội thành 1–2 ngày, tỉnh khác 2–4 ngày. Được kiểm tra máy khi nhận.</p></details>
+      <details><summary>Mã ưu đãi dùng như thế nào?</summary><p>Đăng ký thành viên để nhận mã giảm 100.000đ cho chiếc iPhone đầu tiên. Khi bấm mua, chọn mã, trang sao chép tin nhắn kèm mã để bạn gửi Zalo. Mình sẽ đối chiếu email và áp dụng giảm giá.</p></details>
+    </section>
+
+    <section id="lienhe">
+      <div class="head"><h2>Liên hệ</h2></div>
+      <div class="clist" id="clist"></div>
+    </section>
+    </div>
+    <div id="detailView" hidden></div>
+    <footer id="foot"></footer>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Tài khoản">
+    <button class="pclose" id="pclose" aria-label="Đóng">×</button>
+    <div class="pbox" id="pAcc"></div>
+    <div class="pbox"><h4>Mã ưu đãi của bạn</h4><div id="pVouch"></div></div>
+    <div class="pbox"><h4>Máy mới về</h4><div class="mini" id="pNew"></div></div>
+  </aside>
+</div>
+
+<div class="float">
+  <a href="#" id="fZalo" style="background:#0068ff" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a>
+</div>
+
+<dialog id="auth">
+  <h3>Tài khoản thành viên</h3>
+  <p class="hint" style="margin:0">Đăng ký miễn phí để nhận mã ưu đãi.</p>
+  <div class="tabs"><button id="tLog" aria-pressed="true">Đăng nhập</button><button id="tReg" aria-pressed="false">Đăng ký</button></div>
+  <form id="aform" novalidate>
+    <label id="nameL" hidden>Tên của bạn<input id="fName" autocomplete="name"></label>
+    <label>Email<input id="fEmail" type="email" autocomplete="email" placeholder="ban@gmail.com"></label>
+    <label>Mật khẩu (từ 6 ký tự)<input id="fPass" type="password" autocomplete="current-password"></label>
+    <div class="err" id="aerr" role="alert"></div>
+    <div class="row"><button class="btn" id="aok" type="submit">Đăng nhập</button><button class="btn line" type="button" id="aclose">Đóng</button></div>
+  </form>
+</dialog>
+
+<dialog id="buy"><div id="buyBody"></div></dialog>
+<dialog id="welcome" aria-labelledby="wTitle">
+  <h2 id="wTitle">Bạn đang tìm gì hôm nay?</h2>
+  <p class="hint" style="margin-top:6px">Chọn một mục, mình sẽ đưa lên đầu trang cho bạn.</p>
+  <div class="wgrid">
+    <button class="wcard" data-pref="phone"><span class="wic" style="--ic:linear-gradient(160deg,#34d399,#059669)"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><b>Mua điện thoại</b><small>iPhone cũ đã kiểm tra, chọn dung lượng</small></button>
+    <button class="wcard" data-pref="pc"><span class="wic" style="--ic:linear-gradient(160deg,#fb923c,#ea580c)"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><b>Build PC</b><small>Gợi ý linh kiện, xem giá trên sàn</small></button>
+  </div>
+</dialog>
+<dialog id="prof"><h3>Hồ sơ của bạn</h3>
+  <form id="pform" novalidate style="margin-top:12px">
+    <div class="avrow"><div id="pAv"></div><div class="row" style="margin:0"><button type="button" class="btn line sm" id="pAvBtn">Đổi ảnh đại diện</button><button type="button" class="btn line sm" id="pAvDel">Xóa ảnh</button></div><input id="pFile" type="file" accept="image/*" hidden></div>
+    <label>Tên<input id="pName" autocomplete="name"></label>
+    <label>Email (dùng để đăng nhập)<input id="pEmail" disabled></label>
+    <label>Số điện thoại (không bắt buộc)<input id="pPhone" inputmode="numeric" autocomplete="tel"></label>
+    <label>Địa chỉ nhận hàng (không bắt buộc)<input id="pAddr" autocomplete="street-address"></label>
+    <label>Mật khẩu hiện tại (chỉ điền khi đổi mật khẩu)<input id="pOld" type="password" autocomplete="current-password"></label>
+    <label>Mật khẩu mới<input id="pNewPw" type="password" autocomplete="new-password"></label>
+    <div class="err" id="perr" role="alert"></div>
+    <div class="row"><button class="btn" type="submit">Lưu</button><button class="btn line" type="button" id="pcancel">Đóng</button></div>
+  </form></dialog>
+<dialog id="themeDlg"><div id="themeBody"></div></dialog>
+<dialog id="vinfo"><div id="vinfoBody"></div></dialog>
+<div class="music" id="music"><div class="mplayer"><div id="ytp"></div></div>
+  <div class="mrow"><button class="disc" id="disc" aria-label="Phát hoặc dừng nhạc"></button><span class="mtxt"><b>Nhạc nền</b><small id="mState">Đang tắt</small></span><span class="ios sm"><input type="checkbox" id="musicSw" aria-label="Bật tắt nhạc"><i></i></span></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ SỬA THÔNG TIN CỦA BẠN Ở ĐÂY ============ */
+const SHOP = {
+  name: "Tên Shop",
+  phone: "0367006848",
+  facebook: "https://facebook.com/ten-trang-cua-ban",
+  tiktok: "https://tiktok.com/@ten-kenh-cua-ban",
+  photo: "",   // ảnh đội ngũ/cửa hàng, ví dụ "anh/doi-ngu.jpg" (để trống thì hiện nền màu)
+};
+/* Mã tặng cho thành viên mới (mỗi người nhận mã riêng, đuôi ngẫu nhiên) */
+const WELCOME = [
+  {prefix:"MOI", label:"Giảm 100.000đ khi mua iPhone đầu tiên"}
+];
+const VOUCHER_OFF = 100; // nghìn đồng, dùng để hiện "giá sau mã" ở trang chi tiết
+/* Mỗi máy: variants = các lựa chọn dung lượng, mỗi lựa chọn có giá riêng
+   (price tính bằng nghìn đồng: 7900 = 7.900.000đ; old = giá gốc gạch ngang, có thể bỏ).
+   status: "con" (còn hàng) | "coc" (đã cọc) | "ban" (đã bán).
+   img (tùy chọn) = đường dẫn ảnh máy, ví dụ "anh/iphone12.jpg". Giá và máy dưới đây là dữ liệu mẫu. */
+const PHONES = [
+  {name:"iPhone 6",chip:"Apple A8",screen:"4.7 inch Retina LCD",cam:"8MP",variants:[{label:"16GB",price:1100},{label:"32GB",price:1400},{label:"64GB",price:1700}],battery:78,look:"96%",note:"Máy phụ, nghe gọi, Touch ID",status:"con"},
+  {name:"iPhone 7",chip:"Apple A10 Fusion",screen:"4.7 inch Retina LCD",cam:"12MP",variants:[{label:"32GB",price:1700},{label:"128GB",price:2100}],battery:80,look:"97%",note:"Touch ID nhạy, dùng ổn định",status:"con"},
+  {name:"iPhone 8",chip:"Apple A11 Bionic",screen:"4.7 inch Retina LCD",cam:"12MP",variants:[{label:"64GB",price:2400},{label:"256GB",price:3000}],battery:83,look:"98%",note:"Mặt kính sau, sạc không dây",status:"con"},
+  {name:"iPhone X",chip:"Apple A11 Bionic",screen:"5.8 inch OLED",cam:"2 camera 12MP",variants:[{label:"64GB",price:3100},{label:"256GB",price:3700}],battery:80,look:"97%",note:"Màn OLED, Face ID tốt",status:"con"},
+  {name:"iPhone Xs",chip:"Apple A12 Bionic",screen:"5.8 inch OLED",cam:"2 camera 12MP",variants:[{label:"64GB",price:3800},{label:"256GB",price:4500}],battery:84,look:"98%",note:"Chip A12, Face ID tốt",status:"con"},
+];
+/* Thay "#" bằng link affiliate của bạn (Shopee, Lazada, TikTok Shop...) */
+const PARTS = [
+  {name:"RAM DDR4 / DDR5",desc:"Nâng RAM là cách rẻ nhất để máy mượt hơn",link:"#"},
+  {name:"SSD NVMe",desc:"Thay HDD sang SSD, mở máy nhanh hơn nhiều",link:"#"},
+  {name:"Card đồ họa (VGA)",desc:"Chơi game, dựng video, render",link:"#"},
+  {name:"CPU / Mainboard",desc:"Combo nâng cấp cấu hình",link:"#"},
+  {name:"Nguồn máy tính (PSU)",desc:"Chọn nguồn đủ công suất, có 80 Plus",link:"#"},
+  {name:"Tản nhiệt / Quạt case",desc:"Giữ máy mát, chạy bền",link:"#"},
+  {name:"Màn hình",desc:"IPS 24–27 inch, 75–144Hz",link:"#"},
+  {name:"Bàn phím, chuột",desc:"Phụ kiện làm việc và chơi game",link:"#"}
+];
+/* Nhạc nền: dán ID video YouTube (phần sau v= trong link) */
+const MUSIC_ID = "SBMruvS1fFU";
+/* Build PC theo mức giá. Mỗi linh kiện = [loại, tên, giá (nghìn đồng), link affiliate].
+   Để trống link (hoặc "#") thì nút "Mua" mở Zalo và sao chép sẵn tin nhắn. Tên và giá dưới đây là MẪU, bạn thay bằng thật. */
+const TIERS = [
+  {m:2,use:"Văn phòng cơ bản, học online, xem phim",parts:[["CPU","Intel Pentium Gold G6400",450],["Mainboard","H410M",500],["RAM","8GB DDR4",350],["SSD","120GB SATA",250],["Nguồn","350W",250],["Case","Case văn phòng",200]]},
+  {m:5,use:"Văn phòng, học tập, giải trí nhẹ",parts:[["CPU","AMD Ryzen 3 3200G",1600],["Mainboard","A320M",1000],["RAM","8GB DDR4 3200",600],["SSD","256GB NVMe",550],["Nguồn","450W",700],["Case","Case mATX",550]]},
+  {m:8,use:"Văn phòng mượt, đồ họa nhẹ, chơi game nhẹ",parts:[["CPU","AMD Ryzen 5 5600G",3000],["Mainboard","B450M",1400],["RAM","16GB DDR4",1000],["SSD","256GB NVMe",600],["Nguồn","500W",800],["Case","Case mATX",700],["Tản nhiệt","Tản khí cơ bản",500]]},
+  {m:10,use:"Gaming nhập môn, chơi game eSports",parts:[["CPU","AMD Ryzen 5 5500",2200],["Mainboard","A520M",1300],["RAM","16GB DDR4",1000],["SSD","512GB NVMe",900],["VGA","RX 6500 XT 4GB",2800],["Nguồn","500W",800],["Case","Case gaming",600],["Tản nhiệt","Tản khí cơ bản",400]]},
+  {m:15,use:"Gaming 1080p mượt",parts:[["CPU","Intel Core i5-12400F",3600],["Mainboard","B660M",2400],["RAM","16GB DDR4",1100],["SSD","512GB NVMe",1000],["VGA","RTX 3050 6GB",3900],["Nguồn","600W",1100],["Case","Case gaming",1100],["Tản nhiệt","Tản khí tháp đơn",800]]},
+  {m:20,use:"Gaming 1080p – 1440p, đồ họa",parts:[["CPU","AMD Ryzen 5 5600",3200],["Mainboard","B550M",2700],["RAM","16GB DDR4",1200],["SSD","512GB NVMe",1100],["VGA","RTX 3060 12GB",8500],["Nguồn","650W",1300],["Case","Case airflow",1200],["Tản nhiệt","Tản khí tháp đôi",800]]},
+  {m:25,use:"Gaming 1440p, đồ họa, làm việc nặng",parts:[["CPU","Intel Core i5-13400F",5200],["Mainboard","B760M",3000],["RAM","32GB DDR4",2000],["SSD","1TB NVMe",1800],["VGA","RTX 4060 8GB",8500],["Nguồn","650W",1400],["Case","Case airflow",1500],["Tản nhiệt","Tản khí cao cấp",1600]]},
+  {m:30,use:"Gaming cao, đồ họa, dựng phim, stream",parts:[["CPU","AMD Ryzen 7 5700X",5500],["Mainboard","B550",3300],["RAM","32GB DDR4",2200],["SSD","1TB NVMe",1900],["VGA","RTX 4060 Ti 8GB",11000],["Nguồn","750W",1900],["Case","Case kính cường lực",1800],["Tản nhiệt","Tản nước/khí cao cấp",2400]]}
+];
+/* ====================================================== */
+
+const $=s=>document.querySelector(s);
+const vnd=n=>(n*1000).toLocaleString("vi-VN")+"đ";
+const zaloUrl="https://zalo.me/"+SHOP.phone;
+const STATE={con:["Còn hàng",""],coc:["Đã cọc","hold"],ban:["Đã bán","sold"]};
+let brand="Tất cả",mode="login";
+
+/* ---- lưu trữ trong trình duyệt (localStorage) ---- */
+const store={
+  get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Trình duyệt đang chặn lưu dữ liệu.")}}
+};
+async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+const users=()=>store.get("shopUsers",{});
+const me=()=>{const u=users()[store.get("shopSession",null)];return u&&u.email?u:null};
+const rnd=()=>Math.random().toString(36).slice(2,7).toUpperCase();
+
+/* ---- giao diện: người dùng tự chỉnh màu trang ---- */
+const THEMES=[
+ {id:"ngoc",name:"Đêm xanh ngọc",v:{bg:"#081022",pnl:"#0f1a35",card:"#14213f",line:"rgba(130,165,255,.16)",tx:"#e8eefc",mute:"#8d9dc3",teal:"#3de0d0",blue:"#3b6bff",blue2:"#5aa2ff",g1:"#ff7a9c",g2:"#8a5cff",g3:"#0b1636",g4:"#1b2a6b",track:"#223058"}},
+ {id:"tim",name:"Hoàng hôn tím",v:{bg:"#120a1f",pnl:"#1b1030",card:"#25173f",line:"rgba(190,150,255,.18)",tx:"#f3eaff",mute:"#a995c9",teal:"#ff7ac8",blue:"#8a5cff",blue2:"#b48cff",g1:"#ff9a6c",g2:"#ff4fa3",g3:"#1a0d33",g4:"#3b1a6b",track:"#3a2760"}},
+ {id:"rung",name:"Rừng xanh",v:{bg:"#07140f",pnl:"#0d211a",card:"#122c23",line:"rgba(120,230,170,.16)",tx:"#e6f7ee",mute:"#86b09d",teal:"#5be3a0",blue:"#1fa36b",blue2:"#3fd08e",g1:"#c6f26b",g2:"#1fd1a0",g3:"#08201a",g4:"#0f4a38",track:"#1c4033"}},
+ {id:"cam",name:"Cam lửa",v:{bg:"#160d08",pnl:"#21140c",card:"#2c1b10",line:"rgba(255,170,110,.18)",tx:"#fff0e6",mute:"#c3a18b",teal:"#ffa63d",blue:"#ff6a2b",blue2:"#ff9a5a",g1:"#ffd36b",g2:"#ff4d4d",g3:"#2a1306",g4:"#6b2a0c",track:"#4a2e1c"}},
+ {id:"sang",name:"Sáng",light:1,v:{bg:"#eef2fb",pnl:"#ffffff",card:"#ffffff",line:"rgba(20,40,90,.14)",tx:"#12203f",mute:"#5b6a8c",teal:"#0e9f94",blue:"#3b6bff",blue2:"#5aa2ff",g1:"#ff9ab5",g2:"#a58bff",g3:"#1b2a6b",g4:"#3b6bff",track:"#dfe5f3"}}
+];
+const onColor=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>150?"#06101f":"#ffffff"};
+function curTheme(){const sv=store.get("shopTheme",{});return {t:THEMES.find(x=>x.id===sv.id)||THEMES[0],accent:sv.accent||null}}
+function applyTheme(){
+  const {t,accent}=curTheme(),v={...t.v},r=document.documentElement.style;
+  if(accent)v.teal=accent;
+  Object.keys(v).forEach(k=>r.setProperty("--"+k,v[k]));
+  r.setProperty("--on",onColor(v.teal));r.colorScheme=t.light?"light":"dark";
+}
+function openTheme(){
+  const {t,accent}=curTheme(),d=$("#themeDlg"),fx=store.get("shopFx",{});
+  $("#themeBody").innerHTML=`<h3>Chỉnh màu trang web</h3><p class="hint" style="margin:0">Chọn giao diện bạn thích. Trang sẽ nhớ lựa chọn trên máy của bạn.</p>
+  <div class="thm">${THEMES.map(x=>`<button data-t="${x.id}" aria-pressed="${x.id===t.id}"><span class="dots"><i style="background:${x.v.bg}"></i><i style="background:${x.v.teal}"></i><i style="background:${x.v.g2}"></i></span>${x.name}</button>`).join("")}</div>
+  <label>Màu nhấn (nút, viền, điểm nhấn)<input type="color" id="accIn" value="${accent||t.v.teal}"></label>
+  <div class="trow"><span>Hiệu ứng kính mờ (Liquid Glass)</span><span class="ios"><input type="checkbox" id="fxGlass" aria-label="Hiệu ứng kính mờ" ${fx.glass===false?"":"checked"}><i></i></span></div>
+  <div class="trow"><span>Nền chuyển động</span><span class="ios"><input type="checkbox" id="fxMotion" aria-label="Nền chuyển động" ${fx.motion===false?"":"checked"}><i></i></span></div>
+  <div class="row"><button class="btn line" id="thReset">Đặt lại mặc định</button><button class="btn" id="thClose">Xong</button></div>`;
+  document.querySelectorAll(".thm button").forEach(b=>b.onclick=()=>{store.set("shopTheme",{id:b.dataset.t});applyTheme();openTheme()});
+  $("#accIn").oninput=e=>{store.set("shopTheme",{id:t.id,accent:e.target.value});applyTheme()};
+  $("#fxGlass").onchange=e=>{store.set("shopFx",{...store.get("shopFx",{}),glass:e.target.checked});applyFx()};
+  $("#fxMotion").onchange=e=>{store.set("shopFx",{...store.get("shopFx",{}),motion:e.target.checked});applyFx()};
+  $("#thReset").onclick=()=>{store.set("shopTheme",{});applyTheme();openTheme()};
+  $("#thClose").onclick=()=>d.close();
+  if(!d.open)d.showModal();
+}
+function applyFx(){const f=store.get("shopFx",{}),c=document.documentElement.classList;c.toggle("noglass",f.glass===false);c.toggle("still",f.motion===false)}
+applyTheme();applyFx();$("#themeBtn").onclick=openTheme;
+
+/* ---- chọn mục: Mua điện thoại / Build PC (mục chọn được đưa lên đầu) ---- */
+const PREF_TEXT={
+ phone:{h:"iPhone cũ đẹp, pin tốt, giá thật",p:"Mỗi máy đều do chính mình kiểm tra và ghi rõ pin, ngoại hình. Đăng ký thành viên để được giảm 100.000đ cho chiếc iPhone đầu tiên.",c:"Xem máy đang bán",l:"#may"},
+ pc:{h:"Build PC, nâng cấp linh kiện giá tốt",p:"Chọn mức giá từ 2 đến 30 triệu để xem đủ linh kiện cần mua, hoặc chọn từng linh kiện mình hay dùng, bấm vào để xem giá trên sàn.",c:"Xem bộ PC theo mức giá",l:"#build"}
+};
+function setPref(k,remember=true){
+  if(remember)store.set("shopPref",k);
+  document.body.dataset.pref=k;const t=PREF_TEXT[k],a=$(".hero .btn");
+  $(".hero h1").textContent=t.h;$(".hero p").textContent=t.p;a.textContent=t.c;a.setAttribute("href",t.l);
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pref===k));
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{setPref(b.dataset.pref);if(location.hash.startsWith("#/"))location.hash="#top"});
+document.querySelectorAll("#welcome [data-pref]").forEach(b=>b.onclick=()=>{setPref(b.dataset.pref);$("#welcome").close();window.scrollTo({top:0,behavior:"instant"});setMusic(true)});
+{const saved=store.get("shopPref",null),w=$("#welcome");setPref(saved||"phone",false);
+ if(!saved){w.showModal();w.addEventListener("close",()=>{if(!store.get("shopPref",null))store.set("shopPref","phone")})}}
+function tick(){const d=new Date();$("#clk").textContent=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",hour12:false});$("#dte").textContent=d.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"long"})}
+tick();setInterval(tick,30000);
+
+/* ---- cài đặt nội dung ---- */
+document.title=SHOP.name+" – iPhone cũ chính chủ, giá thật";
+$("#mark").textContent=SHOP.name.charAt(0).toUpperCase();$("#iphShop").textContent=SHOP.name;$("#whyH").textContent="Tự tin mua sắm cùng "+SHOP.name;$("#teamName").textContent="Đội ngũ "+SHOP.name;$("#tPhone").textContent=SHOP.phone;if(SHOP.photo)$("#team").style.backgroundImage="url('"+SHOP.photo+"')";
+["#fZalo","#tZalo","#tZalo2"].forEach(s=>$(s).href=zaloUrl);
+$("#foot").textContent="© "+new Date().getFullYear()+" "+SHOP.name+". Giá và tình trạng máy có thể thay đổi, vui lòng nhắn Zalo để xác nhận.";
+const ico={
+  fb:'<svg viewBox="0 0 24 24"><path d="M14 8.500V7c0-.7.2-1 1.100-1h1.400V3.200C16.200 3.200 15.300 3 14.300 3 12 3 10.500 4.400 10.500 6.900v1.600H8V12h2.500v9H14v-9h2.300l.4-3.500H14z"/></svg>',
+  tt:'<svg viewBox="0 0 24 24"><path d="M16.500 3h-3v11.200a2.700 2.700 0 1 1-2.700-2.700c.3 0 .6 0 .8.1V8.500a5.700 5.700 0 1 0 4.900 5.600V9a7 7 0 0 0 4 1.300V7.300A4 4 0 0 1 16.500 3z"/></svg>',
+  tel:'<svg viewBox="0 0 24 24"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg>'};
+$("#clist").innerHTML=
+ `<a href="${zaloUrl}" target="_blank" rel="noopener"><span class="ic" style="background:#0068ff">Zalo</span>Zalo: ${SHOP.phone}</a>`+
+ `<a href="${SHOP.facebook}" target="_blank" rel="noopener"><span class="ic" style="background:#1877f2">${ico.fb}</span>Facebook</a>`+
+ `<a href="${SHOP.tiktok}" target="_blank" rel="noopener"><span class="ic" style="background:#000;border:1px solid var(--line)">${ico.tt}</span>TikTok</a>`;
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3500)}
+const copy=t=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject());
+
+/* ---- tài khoản ---- */
+function setMode(m){mode=m;$("#tLog").setAttribute("aria-pressed",m==="login");$("#tReg").setAttribute("aria-pressed",m==="reg");$("#nameL").hidden=m==="login";$("#aok").textContent=m==="login"?"Đăng nhập":"Đăng ký";$("#aerr").textContent="";$("#fPass").autocomplete=m==="login"?"current-password":"new-password"}
+function openAuth(m){setMode(m||"login");$("#auth").showModal()}
+$("#tLog").onclick=()=>setMode("login");$("#tReg").onclick=()=>setMode("reg");
+$("#aclose").onclick=()=>$("#auth").close();
+$("#heroReg").onclick=()=>me()?toast("Bạn đã là thành viên rồi. Xem mã ở mục Mã ưu đãi."):openAuth("reg");
+$("#aform").onsubmit=async e=>{
+  e.preventDefault();
+  const name=$("#fName").value.trim(),email=$("#fEmail").value.trim().toLowerCase(),pw=$("#fPass").value,err=$("#aerr"),db=users();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err.textContent="Email chưa đúng định dạng, ví dụ ban@gmail.com.";
+  if(pw.length<6)return err.textContent="Mật khẩu cần từ 6 ký tự.";
+  const h=await hash(email+":"+pw);
+  if(mode==="reg"){
+    if(!name)return err.textContent="Vui lòng nhập tên của bạn.";
+    if(db[email])return err.textContent="Email này đã đăng ký. Hãy chuyển sang Đăng nhập.";
+    db[email]={name,email,phone:"",address:"",h,joined:Date.now(),vouchers:WELCOME.map(v=>({code:v.prefix+"-"+rnd(),label:v.label}))};
+    store.set("shopUsers",db);store.set("shopSession",email);
+    toast("Chào "+name+"! Bạn đã nhận "+WELCOME.length+" mã ưu đãi.");
+  }else{
+    if(!db[email]||db[email].h!==h)return err.textContent="Sai email hoặc mật khẩu.";
+    store.set("shopSession",email);toast("Chào mừng "+db[email].name+" quay lại.");
+  }
+  $("#auth").close();$("#aform").reset();renderAcc();
+};
+/* ---- ảnh đại diện ---- */
+let avTmp;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avHTML=(u,cls)=>u.avatar?`<img class="av ${cls||""}" src="${u.avatar}" alt="">`:`<div class="av ${cls||""}">${esc(u.name.charAt(0).toUpperCase())}</div>`;
+function showAvPrev(u){$("#pAv").innerHTML=avHTML({avatar:avTmp===undefined?u.avatar:avTmp,name:u.name},"big")}
+$("#pAvBtn").onclick=()=>$("#pFile").click();
+$("#pFile").onchange=e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const c=document.createElement("canvas"),n=160,m=Math.min(img.width,img.height);c.width=c.height=n;c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,n,n);URL.revokeObjectURL(url);avTmp=c.toDataURL("image/jpeg",.85);showAvPrev(me())};
+  img.onerror=()=>{URL.revokeObjectURL(url);$("#perr").textContent="Không đọc được ảnh này, hãy thử ảnh JPG hoặc PNG."};
+  img.src=url;
+};
+$("#pAvDel").onclick=()=>{avTmp="";showAvPrev(me())};
+/* ---- chỉnh sửa hồ sơ ---- */
+function openProfile(){
+  const u=me();if(!u)return openAuth("login");
+  $("#pName").value=u.name;$("#pEmail").value=u.email;$("#pPhone").value=u.phone||"";$("#pAddr").value=u.address||"";
+  $("#pOld").value="";$("#pNewPw").value="";$("#perr").textContent="";avTmp=undefined;showAvPrev(u);$("#prof").showModal();
+}
+$("#pcancel").onclick=()=>$("#prof").close();
+$("#pform").onsubmit=async e=>{
+  e.preventDefault();
+  const db=users(),u=db[store.get("shopSession",null)],err=$("#perr");if(!u)return;
+  const name=$("#pName").value.trim(),phone=$("#pPhone").value.replace(/\s/g,""),addr=$("#pAddr").value.trim(),old=$("#pOld").value,nw=$("#pNewPw").value;
+  if(!name)return err.textContent="Tên không được để trống.";
+  if(phone&&!/^0\d{9}$/.test(phone))return err.textContent="Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.";
+  if(nw||old){
+    if(nw.length<6)return err.textContent="Mật khẩu mới cần từ 6 ký tự.";
+    if(await hash(u.email+":"+old)!==u.h)return err.textContent="Mật khẩu hiện tại chưa đúng.";
+    u.h=await hash(u.email+":"+nw);
+  }
+  u.name=name;u.phone=phone;u.address=addr;if(avTmp!==undefined)u.avatar=avTmp;
+  store.set("shopUsers",db);$("#prof").close();renderAcc();toast("Đã lưu hồ sơ.");
+};
+function logout(){store.set("shopSession",null);renderAcc();toast("Đã đăng xuất.")}
+function openPanel(){if(!me())return openAuth("login");$("#panel").classList.add("open")}
+function showVInfo(){
+  const u=me(),b=$("#vinfoBody");
+  b.innerHTML='<h3>Mã ưu đãi</h3><p class="hint">Bạn đăng ký tài khoản sẽ có mã mua hàng giảm 100K khi mua điện thoại iPhone đầu tiên.</p>'+
+   (u?(u.vouchers.length?u.vouchers.map(v=>`<div class="vc"><code>${v.code}</code><span>${v.label}</span><button onclick="copy('${v.code}').then(()=>toast('Đã sao chép mã ${v.code}'))">Sao chép mã</button></div>`).join(""):'<p class="hint">Bạn chưa có mã nào.</p>')+'<div class="row"><button class="btn line" onclick="document.getElementById(\'vinfo\').close()">Đóng</button></div>'
+   :'<div class="row"><button class="btn" onclick="document.getElementById(\'vinfo\').close();openAuth(\'reg\')">Đăng ký nhận mã</button><button class="btn line" onclick="document.getElementById(\'vinfo\').close();openAuth(\'login\')">Đăng nhập</button></div>');
+  $("#vinfo").showModal();
+}
+$("#acctBtn").onclick=openPanel;$("#giftBtn").onclick=showVInfo;
+$("#pclose").onclick=()=>$("#panel").classList.remove("open");
+
+function renderAcc(){
+  const u=me(),vs=u?u.vouchers:[];
+  $("#acctBtn").innerHTML=u?avHTML(u,"sm")+esc(u.name.split(" ").pop()):"Đăng nhập";
+  $("#vCount").textContent=vs.length?"("+vs.length+")":"";
+  $("#pAcc").innerHTML=u
+   ?`<div class="me">${avHTML(u)}<div><b>${esc(u.name)}</b><small>Thành viên · ${u.email}</small></div></div><div class="row"><button class="btn sm" onclick="openProfile()">Chỉnh sửa hồ sơ</button><button class="btn line sm" onclick="logout()">Đăng xuất</button></div>`
+   :`<p class="hint">Đăng ký thành viên để nhận mã ưu đãi và gửi đơn nhanh hơn.</p><div class="row"><button class="btn sm" onclick="openAuth('reg')">Đăng ký</button><button class="btn line sm" onclick="openAuth('login')">Đăng nhập</button></div>`;
+  $("#pVouch").innerHTML=vs.length?vs.map(v=>`<div class="vc"><code>${v.code}</code><span>${v.label}</span><button onclick="copy('${v.code}').then(()=>toast('Đã sao chép mã ${v.code}'))">Sao chép mã</button></div>`).join("")
+   :`<p class="hint" style="margin:0">${u?"Bạn chưa có mã nào.":"Đăng nhập để xem mã ưu đãi."}</p>`;
+  if(curDetail>=0)quiet(()=>renderDetail(curDetail));
+}
+$("#pNew").innerHTML=PHONES.filter(p=>p.status==="con").slice(0,4).map(p=>`<div><b>${p.name}</b><span>từ ${vnd(Math.min(...p.variants.map(x=>x.price)))}</span></div>`).join("");
+
+/* ---- mua hàng ---- */
+const SEL=PHONES.map(()=>({v:0}));
+const cur=i=>PHONES[i].variants[SEL[i].v].price;
+const desc=i=>{const p=PHONES[i],s=SEL[i];return p.name+" "+p.variants[s.v].label+" – "+vnd(cur(i))};
+function send(i,code){
+  const u=me();
+  const msg="Mình muốn mua: "+desc(i)+(u?"\nTên: "+u.name+" – Email: "+u.email+(u.phone?" – SĐT: "+u.phone:"")+(u.address?"\nĐịa chỉ: "+u.address:""):"")+(code?"\nMã ưu đãi: "+code:"");
+  copy(msg).then(()=>toast("Đã sao chép tin nhắn. Dán vào khung chat Zalo nhé.")).catch(()=>toast("Hãy nhắn: "+desc(i)));
+  $("#buy").close();window.open(zaloUrl,"_blank","noopener");
+}
+function askBuy(i){
+  const u=me(),b=$("#buyBody");
+  if(u&&u.vouchers.length){
+    b.innerHTML=`<h3>${desc(i)}</h3><p class="hint">Chọn mã ưu đãi muốn dùng, tin nhắn sẽ được sao chép sẵn.</p>
+    <label>Mã ưu đãi<select id="vSel"><option value="">Không dùng mã</option>${u.vouchers.map(v=>`<option value="${v.code}">${v.code} – ${v.label}</option>`).join("")}</select></label>
+    <div class="row"><button class="btn zalo" onclick="send(${i},document.getElementById('vSel').value)">Nhắn Zalo</button><button class="btn line" onclick="document.getElementById('buy').close()">Đóng</button></div>`;
+  }else if(u){return send(i,"")}
+  else{
+    b.innerHTML=`<h3>${desc(i)}</h3><p class="hint">Đăng ký tài khoản để nhận mã giảm 100K khi mua iPhone đầu tiên.</p>
+    <div class="row"><button class="btn" onclick="document.getElementById('buy').close();openAuth('reg')">Đăng ký nhận mã</button><button class="btn zalo" onclick="send(${i},'')">Nhắn Zalo luôn</button></div>`;
+  }
+  $("#buy").showModal();
+}
+
+/* ---- danh sách máy ---- */
+function renderChips(){
+  const names=["Tất cả",...PHONES.map(p=>p.name)];
+  $("#chips").innerHTML=names.map(b=>`<button class="cat" aria-pressed="${b===brand}" data-b="${b}"><b>${b==="Tất cả"?"★":b.replace("iPhone ","")}</b>${b}</button>`).join("");
+  document.querySelectorAll(".cat").forEach(c=>c.onclick=()=>{brand=c.dataset.b;renderChips();renderPhones()});
+}
+function cardHTML(i){
+  const p=PHONES[i],s=SEL[i],v=p.variants[s.v],st=STATE[p.status]||STATE.con,sold=p.status==="ban",im=p.img;
+  return `<article class="card" data-card="${i}"><div class="shot" style="background:linear-gradient(160deg,var(--g4),var(--g3))">${im?`<img src="${im}" alt="${p.name}" loading="lazy">`:'<div class="ph"></div>'}<a class="cover" href="#/${slug(p)}" aria-label="Xem chi tiết ${p.name}"></a><span class="state ${st[1]}">${st[0]}</span></div>
+  <div class="body"><h3><a class="tl" href="#/${slug(p)}">${p.name}</a></h3><p class="spec">Ngoại hình ${p.look} · ${p.note}</p>
+  <div class="batt">Pin ${p.battery}%<div class="meter"><span style="width:${p.battery}%"></span></div></div>
+  <div class="opts" role="group" aria-label="Dung lượng">${p.variants.map((x,n)=>`<button class="opt" data-act="v" data-i="${i}" data-n="${n}" aria-pressed="${n===s.v}">${x.label}</button>`).join("")}</div>
+  <div class="price">${vnd(v.price)}${v.old?`<s>${vnd(v.old)}</s>`:""}</div>
+  ${sold?'<button class="btn line" disabled style="opacity:.5;cursor:default">Đã bán</button>':`<button class="btn pri" data-act="buy" data-i="${i}">Mua · dùng mã ưu đãi</button>`}</div></article>`;
+}
+function renderPhones(){
+  const q=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+  let list=PHONES.map((p,i)=>i).filter(i=>(brand==="Tất cả"||PHONES[i].name===brand)&&PHONES[i].name.toLowerCase().includes(q)&&(!$("#onlyStock").checked||PHONES[i].status==="con"));
+  if(s==="asc")list.sort((a,b)=>cur(a)-cur(b));else if(s==="desc")list.sort((a,b)=>cur(b)-cur(a));
+  $("#phones").innerHTML=list.length?list.map(i=>cardHTML(i)).join(""):'<div class="empty">Không tìm thấy máy phù hợp. Nhắn Zalo để mình tìm giúp bạn.</div>';
+}
+$("#phones").onclick=e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const i=+b.dataset.i,a=b.dataset.act,n=+b.dataset.n;
+  if(a==="buy")return askBuy(i);
+  SEL[i][a]=n;
+  quiet(()=>{document.querySelector(`[data-card="${i}"]`).outerHTML=cardHTML(i)});
+  const f=document.querySelector(`[data-card="${i}"] [data-act="${a}"][data-n="${n}"]`);if(f)f.focus();
+};
+/* ---- trang chi tiết từng máy (địa chỉ dạng #/iphone-12) ---- */
+const slug=p=>p.name.toLowerCase().replace(/\s+/g,"-");
+const code=p=>slug(p).toUpperCase().replace("IPHONE","IP");
+const baseTitle=document.title;let curDetail=-1;
+function route(){
+  const h=location.hash,m=h.match(/^#\/(.+)$/),i=m?PHONES.findIndex(p=>slug(p)===decodeURIComponent(m[1])):-1;
+  if(i>=0){curDetail=i;$("#listView").hidden=true;$("#detailView").hidden=false;document.title=PHONES[i].name+" – "+SHOP.name;renderDetail(i);window.scrollTo({top:0,behavior:"instant"});return}
+  const was=curDetail>=0;curDetail=-1;$("#detailView").hidden=true;$("#listView").hidden=false;document.title=baseTitle;
+  if(was)renderPhones();
+  if(h.length>1&&!h.startsWith("#/")){try{const t=document.querySelector(h);if(t)t.scrollIntoView()}catch(e){}}else if(was)window.scrollTo({top:0,behavior:"instant"});
+}
+function renderDetail(i){
+  const p=PHONES[i],s=SEL[i],v=p.variants[s.v],st=STATE[p.status]||STATE.con,sold=p.status==="ban",u=me(),vc=u&&u.vouchers[0];
+  const pct=v.old?Math.round((1-v.price/v.old)*100):0;
+  const stage=p.img?`<img src="${p.img}" alt="${p.name}">`:'<div class="ph big"></div>';
+  const rows=[["Dòng máy",p.name],["Dung lượng",v.label],["Chip",p.chip],["Màn hình",p.screen],["Camera sau",p.cam],["Sức khỏe pin",p.battery+"%"],["Ngoại hình",p.look],["Khóa iCloud / mạng","Không khóa"],["Ghi chú",p.note]].filter(r=>r[1]);
+  const rel=PHONES.map((q,j)=>j).filter(j=>j!==i&&PHONES[j].status!=="ban").slice(0,4);
+  const vbox=vc?`<div class="vbox"><span>Mã ưu đãi của bạn: <b>${vc.code}</b> (${vc.label})</span>${v.price>VOUCHER_OFF?`<span>Giá sau mã: <b>${vnd(v.price-VOUCHER_OFF)}</b></span>`:""}</div>`
+    :!u?'<div class="vbox"><span>Đăng ký tài khoản để nhận mã giảm 100K khi mua iPhone đầu tiên.</span><button class="btn sm" data-act="reg">Đăng ký nhận mã</button></div>':"";
+  $("#detailView").innerHTML=`<nav class="crumb" aria-label="Đường dẫn"><a href="#top">Trang chủ</a> › <a href="#may">iPhone</a> › <b>${p.name}</b></nav>
+  <div class="dgrid"><div class="dbox"><div class="dstage">${pct?`<span class="dbadge">-${pct}%</span>`:""}${stage}</div></div>
+  <div class="dbox"><div class="dmeta"><span class="tagc">iPhone cũ</span><span>Mã: <b>${code(p)}</b></span><span class="stt${sold?" off":""}">● ${st[0]}</span></div>
+  <h2 class="dtitle">${p.name} ${v.label}</h2>
+  <div class="dbadges"><span>Đã kiểm tra kỹ</span><span>Chính chủ</span><span>Ship COD toàn quốc</span></div>
+  <div class="opts" role="group" aria-label="Dung lượng">${p.variants.map((x,n)=>`<button class="opt" data-act="dv" data-n="${n}" aria-pressed="${n===s.v}">${x.label}</button>`).join("")}</div>
+  <div class="pricebox"><div class="pbig">${vnd(v.price)}${v.old?`<s>${vnd(v.old)}</s><i class="pc">-${pct}%</i>`:""}</div><p>${v.old?`Tiết kiệm ${vnd(v.old-v.price)} so với giá cũ. `:"Giá đã chốt, không phát sinh. "}Nhắn Zalo để được tư vấn miễn phí.</p></div>
+  ${vbox}
+  <h3 class="sth">THÔNG SỐ NỔI BẬT</h3><table class="spt">${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
+  <div class="dact">${sold?'<button class="btn line" disabled style="opacity:.5">Đã bán</button>':'<button class="btn buy" data-act="buy">Mua ngay</button>'}<a class="btn zalo" href="${zaloUrl}" target="_blank" rel="noopener">Tư vấn qua Zalo</a></div></div></div>
+  ${rel.length?`<section><div class="head"><h2>Máy khác bạn có thể thích</h2></div><div class="grid">${rel.map(j=>`<a class="part" href="#/${slug(PHONES[j])}"><b>${PHONES[j].name}</b><span>từ ${vnd(Math.min(...PHONES[j].variants.map(x=>x.price)))}</span><em>Xem chi tiết</em></a>`).join("")}</div></section>`:""}`;
+}
+$("#detailView").onclick=e=>{
+  const b=e.target.closest("[data-act]");if(!b||curDetail<0)return;const a=b.dataset.act;
+  if(a==="buy")return askBuy(curDetail);
+  if(a==="reg")return openAuth("reg");
+  if(a==="dv")SEL[curDetail].v=+b.dataset.n;
+  quiet(()=>renderDetail(curDetail));
+};
+
+/* ---- Build PC theo mức giá (2–30 triệu) ---- */
+let tierIdx=0;
+const tierTotal=t=>t.parts.reduce((a,x)=>a+x[2],0);
+function renderTier(){
+  const t=TIERS[tierIdx];
+  $("#tiers").innerHTML=TIERS.map((x,i)=>`<button data-t="${i}" aria-pressed="${i===tierIdx}">${x.m} triệu</button>`).join("");
+  const rows=t.parts.map((x,n)=>{const ext=x[3]&&x[3]!=="#";return `<div class="prow"><span class="ptype">${esc(x[0])}</span><div class="pname"><b>${esc(x[1])}</b><span>${vnd(x[2])}</span></div><a class="btn sm" href="${ext?x[3]:zaloUrl}" target="_blank" rel="${ext?"sponsored noopener":"noopener"}"${ext?"":` data-z="1" data-pn="${n}"`}>Mua</a></div>`}).join("");
+  $("#tpanel").innerHTML=`<div class="thead"><div><small>MỨC GIÁ ${t.m} TRIỆU</small><h3>Build PC ${t.m} triệu</h3><p class="hint" style="margin:0">${esc(t.use)}</p></div><div class="ttotal"><span>Tổng linh kiện</span><b>${vnd(tierTotal(t))}</b></div></div>${rows}
+  <div class="row"><a class="btn zalo" href="${zaloUrl}" target="_blank" rel="noopener" data-z="1">Nhắn Zalo tư vấn cả bộ</a></div>`;
+}
+$("#tiers").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;tierIdx=+b.dataset.t;renderTier();const f=document.querySelector('#tiers [data-t="'+tierIdx+'"]');if(f)f.focus()};
+$("#tpanel").onclick=e=>{
+  const a=e.target.closest("a[data-z]");if(!a)return;const t=TIERS[tierIdx],x=a.dataset.pn!==undefined?t.parts[+a.dataset.pn]:null;
+  copy(x?"Mình muốn mua linh kiện: "+x[0]+" "+x[1]+" ("+vnd(x[2])+") cho bộ PC "+t.m+" triệu":"Mình muốn tư vấn bộ PC "+t.m+" triệu (khoảng "+vnd(tierTotal(t))+")").then(()=>toast("Đã sao chép tin nhắn. Dán vào khung chat Zalo nhé.")).catch(()=>{});
+};
+renderTier();
+
+/* ---- đĩa nhạc (YouTube): tự phát khi vào trang ---- */
+let yt=null,ytWant=false,gestured=false;
+const musicState=t=>{$("#mState").textContent=t};
+function setMusic(on){
+  $("#musicSw").checked=on;$("#music").classList.toggle("on",on);ytWant=on;
+  try{sessionStorage.setItem("shopMusic",on?"on":"off")}catch(e){}
+  if(on){musicState("Đang phát");if(yt&&yt.playVideo){yt.playVideo();if(gestured)yt.unMute()}else initYT()}
+  else{musicState("Đang tắt");if(yt&&yt.pauseVideo)yt.pauseVideo();$("#disc").classList.remove("spin")}
+}
+function initYT(){
+  if(location.protocol==="file:"){$("#music").classList.remove("on");musicState("Cần chạy trên web");toast("Nhạc YouTube không phát khi mở file trực tiếp. Hãy đưa trang lên GitHub Pages rồi mở bằng link của trang.");return}
+  if(window.YT&&YT.Player)return mkYT();
+  window.onYouTubeIframeAPIReady=mkYT;
+  if(!document.getElementById("ytapi")){const sc=document.createElement("script");sc.id="ytapi";sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)}
+}
+function mkYT(){
+  if(yt)return;
+  yt=new YT.Player("ytp",{width:"100%",height:"100%",videoId:MUSIC_ID,playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,loop:1,playlist:MUSIC_ID},events:{
+    onReady:()=>{if(gestured)yt.unMute();if(ytWant)yt.playVideo()},
+    onStateChange:e=>{const pl=e.data===1;$("#disc").classList.toggle("spin",pl);if(pl)musicState(yt.isMuted()?"Chạm để bật tiếng":"Đang phát");else if(e.data===2)musicState("Đã dừng")},
+    onError:()=>{musicState("Không phát được");toast("Không phát được video này (chủ video có thể đã chặn nhúng). Hãy thử video khác.")}}});
+}
+/* trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên: video chạy im lặng trước, chạm lần đầu là có tiếng */
+["pointerdown","keydown"].forEach(ev=>addEventListener(ev,e=>{if(gestured||(e.target.closest&&e.target.closest("#music")))return;gestured=true;if(yt&&yt.unMute&&ytWant){yt.unMute();yt.playVideo();musicState("Đang phát")}}));
+$("#musicSw").onchange=e=>setMusic(e.target.checked);
+$("#disc").onclick=()=>{if(yt&&yt.isMuted&&yt.isMuted()&&$("#musicSw").checked){gestured=true;yt.unMute();musicState("Đang phát");return}setMusic(!$("#musicSw").checked)};
+{let off=false;try{off=sessionStorage.getItem("shopMusic")==="off"}catch(e){}if(!off)setMusic(true)}
+
+$("#parts").innerHTML=PARTS.map(p=>`<a class="part" href="${p.link}" target="_blank" rel="sponsored noopener"><b>${p.name}</b><span>${p.desc}</span><em>Xem giá trên sàn</em></a>`).join("");
+const refresh=()=>curDetail>=0?(location.hash="#may"):renderPhones();
+$("#q").oninput=refresh;$("#sort").onchange=refresh;$("#onlyStock").onchange=refresh;
+/* ---- hiệu ứng hiện dần khi lướt (xuống và lên) ---- */
+let noRv=false;const quiet=fn=>{noRv=true;fn();setTimeout(()=>{noRv=false},0)}; /* quiet: cập nhật tại chỗ, không chạy lại hiệu ứng */
+const REV=".hero,.cats,.head,.team,.feat,.hline,.tile,.tpanel,.card,.part,details,.clist a,.crumb,.dgrid>.dbox";
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastY=scrollY;
+addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-lastY)>2){document.documentElement.dataset.dir=y>lastY?"down":"up";lastY=y}},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const el=e.target;
+  if(e.isIntersecting){el.classList.add("in");clearTimeout(el._t);el._t=setTimeout(()=>el.style.setProperty("--d","0s"),900)}
+  else{el.classList.remove("in");el.style.setProperty("--d",el.dataset.d||"0s")}
+}),{threshold:.1,rootMargin:"0px 0px -6% 0px"});
+function observeNew(){
+  if(reduceMotion)return;
+  document.querySelectorAll(REV).forEach(el=>{
+    if(el.dataset.rv)return;el.dataset.rv="1";el.classList.add("rv");
+    if(noRv){el.classList.add("in");io.observe(el);return}
+    const sib=[...el.parentElement.children].filter(c=>c.matches(REV)),k=Math.max(0,sib.indexOf(el));
+    el.dataset.d=Math.min(k*70,420)+"ms";el.style.setProperty("--d",el.dataset.d);io.observe(el);
+  });
+}
+new MutationObserver(observeNew).observe($(".main"),{childList:true,subtree:true});
+observeNew();
+
+renderChips();renderPhones();renderAcc();
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
